@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Training outputs (store reproducible artefacts separately unless intentionally released)
+results/stage3/checkpoints/
+results/stage3/*.pt
+
+# Dataset — do not commit raw or processed medical-image data by default
+data/raw/
+data/processed/crops/
+data/processed/manifest.csv
+
+# Local machine / Colab runtime
+.DS_Store
+Thumbs.db
