@@ -83,4 +83,34 @@ Keep the raw dataset and generated crops outside Git unless their licensing, siz
 - Stage 1 research foundation: documented.
 - Stage 2 preprocessing, EDA, frozen split and tests: reported complete.
 - Human label review and guide approval: pending.
-- Stage 3 CNN training: not yet run.
+- Stage 3 CNN training: baseline Experiment A completed; best validation macro-F1 0.6718 (epoch 23). Baseline held-out test accuracy 0.766, balanced accuracy 0.614 and macro-F1 0.609. Microcyte test recall was 0.00; the model does not reliably detect microcytes.
+
+
+## Gradio application (Member B)
+
+The repository includes a Gradio interface and the trained baseline checkpoint.
+
+### Repository layout
+
+```text
+app.py
+model_package/
+  model.py
+  cnn_baseline_best.pt
+  HANDOFF.md
+```
+
+### Run locally or in Colab
+
+Install dependencies from the repository root:
+
+```bash
+pip install -r requirements.txt
+python app.py
+```
+
+The app loads the checkpoint from `model_package/cnn_baseline_best.pt` and runs CPU inference.
+
+**Input requirement:** upload one individual RBC crop of exactly 72 × 72 pixels. The app does not segment a whole-smear image. Do not resize an entire smear to 72 × 72 and treat the resulting output as a valid cell-level prediction.
+
+**Model limitations:** the baseline is a research/education prototype, not a clinical diagnostic system. In the reported test results, microcyte recall was 0.00, so microcytes are not reliably detected. See `model_package/HANDOFF.md` for the inference details.
