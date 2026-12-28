@@ -2,7 +2,6 @@ import sys
 import gradio as gr
 import torch
 from PIL import Image
-
 MODEL_DIR = "model_package"
 MODEL_PATH = f"{MODEL_DIR}/cnn_baseline_best.pt"
 sys.path.insert(0, MODEL_DIR)
