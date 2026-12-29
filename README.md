@@ -34,6 +34,39 @@ The Stage 2 report identifies a significant stain/background shortcut risk: a ba
 
 **Important limitations:** no patient or slide identifiers were available, so patient-level independence cannot be established. Some Chula fields are only partially annotated. Elliptocyte source labels occur in a relatively small image subset.
 
+## Stage 3 CNN training and held-out test evaluation
+
+A compact CNN baseline was evaluated and compared with deeper CNN training candidates. The candidate named `deeper_aug` was selected using validation macro-F1. The selected model was then evaluated on the held-out test split.
+
+### Held-out test results
+
+| Metric | Baseline CNN | Improved CNN (`deeper_aug`) |
+|---|---:|---:|
+| Accuracy | 76.63% | **87.22%** |
+| Balanced accuracy | 61.39% | **80.46%** |
+| Macro-F1 | 0.6093 | **0.8069** |
+
+The improved model increased test accuracy by approximately 10.60 percentage points and macro-F1 by approximately 0.198. The held-out test set contains 3,718 images.
+
+### Improved model: per-class test results
+
+| Class | Precision | Recall | F1-score | Support |
+|---|---:|---:|---:|---:|
+| normal | 0.881 | 0.893 | 0.887 | 1,251 |
+| macrocyte | 0.722 | 0.905 | 0.803 | 126 |
+| microcyte | 0.614 | 0.467 | 0.531 | 92 |
+| spherocyte | 0.870 | 0.949 | 0.908 | 689 |
+| target | 0.930 | 0.914 | 0.922 | 536 |
+| ovalocyte_elliptocyte | 0.925 | 0.852 | 0.887 | 635 |
+| schistocyte | 0.792 | 0.704 | 0.746 | 179 |
+| hypochromia | 0.794 | 0.752 | 0.773 | 210 |
+
+**Remaining model limitations:** microcyte recall (0.467) and schistocyte recall (0.704) remain lower than several other classes. These class-wise errors and the Stage 2 stain/background shortcut risk should be discussed in the final analysis. The results are from this dataset split and do not establish clinical or patient-level generalization.
+
+### Model artifacts and integration
+
+The improved checkpoint is named `cnn_improved_v1.pt`, with its architecture and inference implementation in `model_v1.py`. These artifacts are shared through the project Google Drive for application integration; the binary checkpoint is not stored in this repository. The Gradio integration and end-to-end application testing are in progress.
+
 ## Research questions
 
 1. How well does a compact CNN classify the selected eight morphology labels?
@@ -45,10 +78,10 @@ The Stage 2 report identifies a significant stain/background shortcut risk: a ba
 
 1. Dataset audit, deduplication, crop generation, EDA and frozen grouped split — Stage 2 prepared.
 2. Sampled label review and guide approval of class-scope decisions — pending.
-3. Compact CNN baseline and controlled colour-augmentation comparison.
-4. Pretrained CNN and imbalance-aware experiments.
-5. Held-out test evaluation, Grad-CAM, error analysis and conditional external validation.
-6. Smear-image demo, software tests and final documentation.
+3. Compact CNN baseline and improved/colour-augmentation candidate comparison — completed; `deeper_aug` selected using validation macro-F1.
+4. Held-out test evaluation and baseline comparison — completed; results reported above.
+5. Background/Grad-CAM checks, further error analysis and conditional external validation — pending.
+6. Gradio integration, end-to-end software tests and final documentation — in progress.
 
 ## Reproducibility principles
 
@@ -82,5 +115,9 @@ Keep the raw dataset and generated crops outside Git unless their licensing, siz
 
 - Stage 1 research foundation: documented.
 - Stage 2 preprocessing, EDA, frozen split and tests: reported complete.
+- Stage 3 CNN baseline and improved model comparison: completed.
+- Held-out test evaluation against baseline: completed.
+- Improved model artifacts shared through project Drive: completed.
 - Human label review and guide approval: pending.
-- Stage 3 CNN training: not yet run.
+- Background/Grad-CAM checks and further error analysis: pending.
+- Gradio integration and end-to-end testing: in progress.
