@@ -1,6 +1,10 @@
 # ERYTHRA
 ### AI-Powered Red Blood Cell (RBC) Morphology Classification
 
+[![GitHub Release](https://img.shields.io/github/v/release/deeksha-drs/RBC-Classification-)](https://github.com/deeksha-drs/RBC-Classification-/releases/tag/v1.0.0) [![License](https://img.shields.io/badge/License-not%20specified-lightgrey)](https://github.com/deeksha-drs/RBC-Classification-)
+
+**Latest release:** [ERYTHRA v1.0.0 – Initial Release](https://github.com/deeksha-drs/RBC-Classification-/releases/tag/v1.0.0) · **Model checkpoint:** [cnn_improved_v1.pt](https://github.com/deeksha-drs/RBC-Classification-/releases/download/v1.0.0/cnn_improved_v1.pt)
+
 ERYTHRA is a student research and education prototype that uses a compact convolutional neural network (CNN) to classify **single-cell red blood cell image crops** into eight morphology classes.
 
 > **Research and education only. Not a clinical diagnostic system.** Model confidence is a score, not clinical certainty. Do not use outputs for diagnosis, treatment, or other medical decisions.
@@ -63,7 +67,7 @@ The improved model was selected using validation macro-F1 and then evaluated on 
 └── README.md
 ```
 
-The model checkpoint files are not committed to this repository. Place the checkpoint(s) in a local `models/` directory. The application searches recursively under the model directory.
+The trained model checkpoint is distributed as an asset of the [v1.0.0 GitHub Release](https://github.com/deeksha-drs/RBC-Classification-/releases/tag/v1.0.0), rather than being committed to the source repository. Download it using the instructions below and place it in a local `models/` directory. The application searches recursively under the model directory.
 
 ## Setup and run locally
 
@@ -80,7 +84,7 @@ cd RBC-Classification-
 
 ```powershell
 python -m venv .venv
-.venv\\Scripts\\Activate.ps1
+.\.venv\Scripts\Activate.ps1
 ```
 
 **macOS / Linux:**
@@ -99,15 +103,31 @@ pip install -r requirements.txt
 
 For GPU-enabled PyTorch, install the PyTorch build appropriate for your CUDA version using the official PyTorch installation selector. CPU inference is supported as well.
 
-### 4. Add the trained model checkpoint
+### 4. Download the trained model checkpoint
 
-Create a `models` directory in the repository root and place the improved checkpoint there with this exact filename:
+The improved checkpoint is attached to the public [ERYTHRA v1.0.0 release](https://github.com/deeksha-drs/RBC-Classification-/releases/tag/v1.0.0). Download it into the `models/` directory using the command for your operating system.
+
+**Windows (PowerShell):**
+
+```powershell
+New-Item -ItemType Directory -Force -Path models
+Invoke-WebRequest -Uri "https://github.com/deeksha-drs/RBC-Classification-/releases/download/v1.0.0/cnn_improved_v1.pt" -OutFile "models/cnn_improved_v1.pt"
+```
+
+**macOS / Linux:**
+
+```bash
+mkdir -p models
+curl -L "https://github.com/deeksha-drs/RBC-Classification-/releases/download/v1.0.0/cnn_improved_v1.pt" -o "models/cnn_improved_v1.pt"
+```
+
+After downloading, the file should be available at:
 
 ```text
 models/cnn_improved_v1.pt
 ```
 
-The application can optionally use `cnn_baseline_best.pt` as a fallback. Obtain the checkpoint files from the project team/approved project storage; they are intentionally not included in Git.
+The application can optionally use `cnn_baseline_best.pt` as a fallback if that file is supplied separately. The improved checkpoint above is the model included with the v1.0.0 release.
 
 ### 5. Launch ERYTHRA
 
