@@ -1,9 +1,9 @@
-# ERYTHRA
+﻿# ERYTHRA
 ### AI-Powered Red Blood Cell (RBC) Morphology Classification
 
-[![GitHub Release](https://img.shields.io/github/v/release/deeksha-drs/RBC-Classification-)](https://github.com/deeksha-drs/RBC-Classification-/releases/tag/v1.0.0) [![License](https://img.shields.io/badge/License-not%20specified-lightgrey)](https://github.com/deeksha-drs/RBC-Classification-)
+[![GitHub Release](https://img.shields.io/github/v/release/deeksha-drs/ERYTHRA)](https://github.com/deeksha-drs/ERYTHRA/releases/tag/v1.0.0) [![License](https://img.shields.io/badge/License-not%20specified-lightgrey)](https://github.com/deeksha-drs/ERYTHRA)
 
-**Latest release:** [ERYTHRA v1.0.0 – Initial Release](https://github.com/deeksha-drs/RBC-Classification-/releases/tag/v1.0.0) · **Model checkpoint:** [cnn_improved_v1.pt](https://github.com/deeksha-drs/RBC-Classification-/releases/download/v1.0.0/cnn_improved_v1.pt)
+**Latest release:** [ERYTHRA v1.0.0 â€“ Initial Release](https://github.com/deeksha-drs/ERYTHRA/releases/tag/v1.0.0) Â· **Model checkpoint:** [cnn_improved_v1.pt](https://github.com/deeksha-drs/ERYTHRA/releases/download/v1.0.0/cnn_improved_v1.pt)
 
 ERYTHRA is a student research and education prototype that uses a compact convolutional neural network (CNN) to classify **single-cell red blood cell image crops** into eight morphology classes.
 
@@ -54,28 +54,28 @@ The improved model was selected using validation macro-F1 and then evaluated on 
 
 ```text
 .
-├── app.py                 # Gradio user interface
-├── core.py                # Model architecture, loading, validation and inference
-├── requirements.txt       # Python dependencies
-├── models/
-│   ├── cnn_improved_v1.pt # Improved model checkpoint (download separately)
-│   └── cnn_baseline_best.pt # Optional baseline checkpoint
-├── docs/
-│   ├── MEMBER_A_MODEL_IMPROVEMENT.md
-│   ├── STAGE3_DATA_VALIDATION.md
-│   └── STAGE3_PROTOCOL.md
-└── README.md
+â”œâ”€â”€ app.py                 # Gradio user interface
+â”œâ”€â”€ core.py                # Model architecture, loading, validation and inference
+â”œâ”€â”€ requirements.txt       # Python dependencies
+â”œâ”€â”€ models/
+â”‚   â”œâ”€â”€ cnn_improved_v1.pt # Improved model checkpoint (download separately)
+â”‚   â””â”€â”€ cnn_baseline_best.pt # Optional baseline checkpoint
+â”œâ”€â”€ docs/
+â”‚   â”œâ”€â”€ MEMBER_A_MODEL_IMPROVEMENT.md
+â”‚   â”œâ”€â”€ STAGE3_DATA_VALIDATION.md
+â”‚   â””â”€â”€ STAGE3_PROTOCOL.md
+â””â”€â”€ README.md
 ```
 
-The trained model checkpoint is distributed as an asset of the [v1.0.0 GitHub Release](https://github.com/deeksha-drs/RBC-Classification-/releases/tag/v1.0.0), rather than being committed to the source repository. Download it using the instructions below and place it in a local `models/` directory. The application searches recursively under the model directory.
+The trained model checkpoint is distributed as an asset of the [v1.0.0 GitHub Release](https://github.com/deeksha-drs/ERYTHRA/releases/tag/v1.0.0), rather than being committed to the source repository. Download it using the instructions below and place it in a local `models/` directory. The application searches recursively under the model directory.
 
 ## Setup and run locally
 
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/deeksha-drs/RBC-Classification-.git
-cd RBC-Classification-
+git clone https://github.com/deeksha-drs/ERYTHRA.git
+cd ERYTHRA
 ```
 
 ### 2. Create and activate a virtual environment
@@ -105,20 +105,20 @@ For GPU-enabled PyTorch, install the PyTorch build appropriate for your CUDA ver
 
 ### 4. Download the trained model checkpoint
 
-The improved checkpoint is attached to the public [ERYTHRA v1.0.0 release](https://github.com/deeksha-drs/RBC-Classification-/releases/tag/v1.0.0). Download it into the `models/` directory using the command for your operating system.
+The improved checkpoint is attached to the public [ERYTHRA v1.0.0 release](https://github.com/deeksha-drs/ERYTHRA/releases/tag/v1.0.0). Download it into the `models/` directory using the command for your operating system.
 
 **Windows (PowerShell):**
 
 ```powershell
 New-Item -ItemType Directory -Force -Path models
-Invoke-WebRequest -Uri "https://github.com/deeksha-drs/RBC-Classification-/releases/download/v1.0.0/cnn_improved_v1.pt" -OutFile "models/cnn_improved_v1.pt"
+Invoke-WebRequest -Uri "https://github.com/deeksha-drs/ERYTHRA/releases/download/v1.0.0/cnn_improved_v1.pt" -OutFile "models/cnn_improved_v1.pt"
 ```
 
 **macOS / Linux:**
 
 ```bash
 mkdir -p models
-curl -L "https://github.com/deeksha-drs/RBC-Classification-/releases/download/v1.0.0/cnn_improved_v1.pt" -o "models/cnn_improved_v1.pt"
+curl -L "https://github.com/deeksha-drs/ERYTHRA/releases/download/v1.0.0/cnn_improved_v1.pt" -o "models/cnn_improved_v1.pt"
 ```
 
 After downloading, the file should be available at:
@@ -141,7 +141,7 @@ Open the local Gradio URL printed in the terminal (usually `http://127.0.0.1:786
 
 1. Open the **Home** tab and select **Analyse cells**.
 2. In the **Analyse** tab, upload one or more cropped RBC images.
-3. Each image must be a **72 × 72 pixel single-cell crop**. Whole-smear images are not supported.
+3. Each image must be a **72 Ã— 72 pixel single-cell crop**. Whole-smear images are not supported.
 4. Supported formats: PNG, JPG/JPEG, BMP and TIFF.
 5. Each file must be at most 1 MB; up to 200 images can be processed per batch.
 6. Select **Analyse** to run inference.
@@ -157,7 +157,7 @@ The model assigns every valid uploaded image to one of the eight classes. It doe
 - **Deep learning:** PyTorch
 - **Image handling:** Pillow and NumPy
 - **Result table/chart:** pandas and Gradio components
-- **Input:** RGB, 72 × 72 pixels, values scaled to 0–1
+- **Input:** RGB, 72 Ã— 72 pixels, values scaled to 0â€“1
 - **Architecture:** compact CNN with convolution blocks, batch normalization, ReLU and max pooling, followed by adaptive average pooling and a fully connected classifier
 - **Inference:** improved checkpoint preferred; baseline fallback supported
 
@@ -168,7 +168,7 @@ Primary dataset: Chula-RBC-12, pinned in the research workflow to commit `fa130f
 Reported dataset preparation:
 - 18,627 labelled single-cell crops across eight classes.
 - Split: 13,042 training, 1,867 validation and 3,718 test images.
-- Crops are 72 × 72 pixels.
+- Crops are 72 Ã— 72 pixels.
 - Grouped by smear image and duplicate/near-duplicate groups.
 - 22 identical image pairs handled and 38 conflicting cells removed.
 - Stage 2 validation reported 9/9 tests passing.
@@ -197,3 +197,4 @@ Do not commit raw datasets, generated cell crops, patient-identifiable data or l
 ## Disclaimer
 
 ERYTHRA is intended for teaching, demonstration and research only. Do not upload patient-identifiable information. Do not use its predictions or confidence scores to make medical decisions.
+
